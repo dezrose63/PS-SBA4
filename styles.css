@@ -1,9 +1,9 @@
 body {
       font-family: Poppins, sans-serif;
       padding: 20px;
-      background-color: #8486f3;
-      color: white;
-      text-shadow: 4px 3px 3px black;
+      background-color: #af9bb6;
+      color: rgb(0, 0, 0);
+      text-shadow: 4px 3px 3px rgb(206, 183, 183);
       }
 
     input {
@@ -16,33 +16,57 @@ body {
       padding: 6px 12px;
       margin-left: 5px;
       font-size: 16px;
-      background-color: rgb(163, 0, 27);
+      background-color: #603a40;
       color:  white;
       border-radius: 10px;
       margin: 10px 0;
       align-items: center;
         cursor: pointer;
     }
-    ul {
+#category, #status, #filter-status, #filter-category {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;}
+
+    table {
       margin-top: 20px;
-        border: solid black 5px;
-        width: 200px;
-        background-color: rgb(126, 0, 21);
-        color:antiquewhite;
-        list-style: square inside;
-        border-radius: 10px;
-        padding: 10px;
-        margin: 10px;
-        font-size: 18px;
-        font-family: "outfit", sans-serif;
+      border: solid rgb(78, 55, 55) 5px;
+      width: 100%;
+      max-width: 800px;
+      background-color: #603a40;
+      color: antiquewhite;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px;
+      font-size: 18px;
+      font-family: "outfit", sans-serif;
+      border-collapse: collapse;
     }
 
-    ul li {
-  background: rgb(238, 240, 213);
-  color: darkred;
-  padding: 10px;
-  margin-left: 20px;
-  text-shadow: none;
-  font-weight: bold;
-  font-family: poppins, sans-serif; 
+    table th, table td {
+      background: rgb(238, 240, 213);
+      color: #603a40;
+      padding: 10px;
+      text-shadow: none;
+      font-weight: bold;
+      font-family: poppins, sans-serif;
+      border: 1px solid #603a40;
+      text-align: left;
+    }
+
+    table th {
+      background: #603a40;
+      color: white;
+      text-shadow: 2px 2px 2px black;
+    }
+
+    .status-dropdown {
+      padding: 5px;
+      font-size: 14px;
+      border: 1px solid #440d0f;
+      border-radius: 5px;
+      background-color: white;
+      color: #440d0f;
+      font-family: poppins, sans-serif;
+      font-weight: bold;
     }

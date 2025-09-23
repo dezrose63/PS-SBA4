@@ -1,81 +1,111 @@
-                                        //TASK 1
-/*
-let shoppingList = [];
+// DOM elements
+const taskNameInput = document.getElementById('task-name');
+const categoryInput = document.getElementById('category');
+const deadlineInput = document.getElementById('deadline');
+const statusInput = document.getElementById('status');
+const addTaskBtn = document.getElementById('add-task-btn');
+const taskListTable = document.getElementById('task-list');
+const taskListBody = document.getElementById('task-list-body');
+const filterStatus = document.getElementById('filter-status');
+const filterCategory = document.getElementById('filter-category');
 
-// Function to add an item to the shoppingList
-function addItem(item) {
-  shoppingList.push(item);
+// Task array
+let tasks = loadTasksFromLocalStorage();
+
+// Initial rendering
+displayTasks();
+
+// Add task event
+addTaskBtn.addEventListener('click', addTask);
+
+// Filter change events
+filterStatus.addEventListener('change', applyFilters);
+filterCategory.addEventListener('change', applyFilters);
+
+function addTask() {
+  const taskName = taskNameInput.value.trim();
+  const category = categoryInput.value;
+  const deadline = deadlineInput.value;
+  const status = statusInput.value;
+
+  if (!taskName || !category || !deadline || !status) {
+    alert('Please fill in all fields.');
+    return;
+  }
+
+  const newTask = {
+    taskName,
+    category,
+    deadline,
+    status
+  };
+
+  tasks.push(newTask);
+  saveTasksToLocalStorage();
+  displayTasks();
+
+  // Clear inputs
+  taskNameInput.value = '';
+  categoryInput.selectedIndex = 0;
+  deadlineInput.value = '';
+  statusInput.selectedIndex = 0;
 }
 
-// Function to remove the last item from the shoppingList
-function removeLastItem() {
-  shoppingList.pop();
-}
+function displayTasks(filteredTasks = tasks) {
+  taskListBody.innerHTML = '';
 
-// Function to display all items in the shoppingList
-function displayList() {
-  console.log("Shopping List:");
-  shoppingList.forEach((item, index) => {
-    console.log(`${index + 1}. ${item}`);
+  const today = new Date().toISOString().split('T')[0];
+
+  filteredTasks.forEach((task, index) => {
+    const tr = document.createElement('tr');
+    const isOverdue = task.deadline < today && task.status !== 'completed';
+
+    tr.innerHTML = `
+      <td><strong>${task.taskName}</strong></td>
+      <td>${task.category}</td>
+      <td>${task.deadline} ${isOverdue ? '<span style="color:red;">(Overdue)</span>' : ''}</td>
+      <td>
+        <select data-index="${index}" class="status-dropdown">
+          <option value="pending" ${task.status === 'pending' ? 'selected' : ''}>Pending</option>
+          <option value="inprogress" ${task.status === 'inprogress' ? 'selected' : ''}>In Progress</option>
+          <option value="completed" ${task.status === 'completed' ? 'selected' : ''}>Completed</option>
+        </select>
+      </td>
+    `;
+
+    taskListBody.appendChild(tr);
+  });
+
+  // Add event listeners to each status dropdown
+  document.querySelectorAll('.status-dropdown').forEach(dropdown => {
+    dropdown.addEventListener('change', (e) => {
+      const index = e.target.dataset.index;
+      tasks[index].status = e.target.value;
+      saveTasksToLocalStorage();
+      displayTasks(); // Re-render with potential overdue updates
+    });
   });
 }
 
-addItem("Milk");
-addItem("Eggs");
-addItem("Butter");
-addItem("Cheese");
+function applyFilters() {
+  const status = filterStatus.value;
+  const category = filterCategory.value;
 
-
-displayList();
-
-console.log(shoppingList);
-
-removeLastItem();
-
-console.log(shoppingList);
-
-*/
-                                    //TASK 2
-
-// Create an empty array
-const shoppingList = [];
-
-// Function to add an item only if it's not already in the shoppingList
-function addItem() {
-  const input = document.getElementById('itemInput');
-  const newItem = input.value.trim();
-  
-  if (newItem === "") return; 
-    
-   const exists = shoppingList.some(item => item.toLowerCase() === newItem.toLowerCase());
-   if (!exists) {
-     shoppingList.push(newItem); 
-     input.value = "";
-     updateList();
-   } else {
-      alert("Item already in the list!");
-   }
-}
-   
-// Function to remove the last item from the shoppingList
-function removeLastItem() {
-  shoppingList.pop();
-  updateList();
-}
-
-function updateList() {
-  const listElement = document.getElementById('shoppingList');
-  listElement.innerHTML = "";
-
-  shoppingList.forEach(item => {
-    const li = document.createElement('li');
-    li.textContent = item;
-    listElement.appendChild(li);    
+  const filtered = tasks.filter(task => {
+    const statusMatch = !status || task.status === status;
+    const categoryMatch = !category || task.category === category;
+    return statusMatch && categoryMatch;
   });
+
+  displayTasks(filtered);
 }
 
-// Function to filter items that include the search term (case-insensitive)
-function filterItems(searchTerm) {
-  const lowerSearch = searchTerm.toLowerCase();
-  return shoppingList.filter(item => item.toLowerCase().includes(lowerSearch));
-}; 
+// LocalStorage functions
+function saveTasksToLocalStorage() {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+function loadTasksFromLocalStorage() {
+  const data = localStorage.getItem('tasks');
+  return data ? JSON.parse(data) : [];
+};
